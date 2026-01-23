@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>404 | Sahifa topilmadi</title>
+
+<style>
+:root {
+  --bg: #0f1220;
+  --card: #171a2e;
+  --text: #eaeaf0;
+  --muted: #a1a4c2;
+  --accent: #7c8cff;
+}
+
+/* ===== RESET ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== CONTAINER ===== */
+.page-404 {
+  max-width: 480px;
+  padding: 50px 40px;
+  text-align: center;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  animation: fadeIn 1s ease forwards;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ===== 404 TEXT ===== */
+.page-404 h1 {
+  font-size: 7rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, var(--accent), #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-404 h2 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.page-404 p {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+/* ===== BUTTON ===== */
+.page-404 a {
+  display: inline-block;
+  padding: 12px 34px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.page-404 a:hover {
+  transform: translateY(-2px);
+  background: #5f6fff;
+  box-shadow: 0 12px 20px rgba(0,0,0,0.35);
+}
+
+.page-404 a:active {
+  transform: translateY(0);
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .page-404 {
+    padding: 40px 25px;
+  }
+
+  .page-404 h1 {
+    font-size: 5.5rem;
+  }
+
+  .page-404 h2 {
+    font-size: 1.4rem;
+  }
+
+  .page-404 p {
+    font-size: 0.95rem;
+  }
+
+  .page-404 a {
+    font-size: 0.95rem;
+    padding: 10px 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+  <div class="page-404">
+    <h1>404</h1>
+    <h2>Sahifa topilmadi</h2>
+    <p>
+      Kechirasiz, siz qidirayotgan sahifa mavjud emas,
+      o‘chirilgan yoki manzili noto‘g‘ri kiritilgan bo‘lishi mumkin.
+    </p>
+    <a href="/">Bosh sahifaga qaytish</a>
+  </div>
+</body>
+</html>

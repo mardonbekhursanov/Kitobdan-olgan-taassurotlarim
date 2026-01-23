@@ -1,0 +1,256 @@
+<section class="section profile-section">
+  <div class="profile-card">
+    <h2>{{user.name}} {{user.lastname}}</h2>
+
+    <div class="profile-info">
+      <p><strong>Telefon:</strong> {{user.phone}}</p>
+    </div>
+
+    <div class="account-actions">
+      <a href="/profile/edit" class="edit-btn">Akauntni yangilash</a>
+      <form action="/profile/delete" method="post" class="delete-form" 
+        onsubmit="return confirm(&quot;Haqiqatan ham akauntingizni ochirmoqchimisiz?&quot;)">
+        <button type="submit" class="delete-btn">Akauntni o'chirish</button>
+    </form>
+
+    </div>
+
+    <h3>Sizning reflectionslaringiz</h3>
+    <div class="user-reflections">
+      {{#if reflections.length}}
+        {{#each reflections}}
+          <div class="reflection-card">
+            <h4>{{this.book_title}}</h4>
+            <p><strong>Tur:</strong> {{this.book_type}}</p>
+            <p>{{this.reflect}}</p>
+            <div class="reflection-date">
+              Qo‘shilgan: {{this.createdAt}}
+            </div>
+            <div class="reflection-actions">
+              <a href="/reflection/{{this.id}}">Ko‘rish</a>
+            </div>
+          </div>
+        {{/each}}
+      {{else}}
+        <p>Siz hali reflection qo‘shmadingiz.</p>
+      {{/if}}
+    </div>
+
+    <div class="logout-btn">
+      <form action="/auth/logout" method="GET">
+        <button type="submit">Chiqish</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ==========================
+   PROFILE SECTION
+========================== */
+/* ==========================
+   PROFILE SECTION
+========================== */
+.profile-section {
+  max-width: 900px;
+  margin: 40px auto; /* oldingi 60px -> 40px */
+  padding: 0 16px;   /* oldingi 20px -> 16px */
+}
+
+.profile-card {
+  background: var(--card);
+  padding: 24px;      /* oldingi 30px -> 24px */
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3); /* biroz yengillashtirildi */
+  animation: fadeIn 0.8s ease;
+}
+
+.profile-card h2 {
+  font-size: 1.8rem;   /* oldingi 2rem -> 1.8rem */
+  color: var(--accent);
+  margin-bottom: 16px; /* oldingi 20px -> 16px */
+  word-break: break-word;
+}
+
+.profile-info p {
+  color: var(--text);
+  margin-bottom: 8px; /* oldingi 10px -> 8px */
+  font-size: 0.95rem;
+}
+
+/* ==========================
+   ACCOUNT ACTIONS
+========================== */
+.account-actions {
+  display: flex;
+  gap: 10px;       /* oldingi 12px -> 10px */
+  flex-wrap: wrap;
+  margin: 16px 0 24px 0; /* oldingi 20px 0 40px -> 16px 0 24px */
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 8px 20px;  /* oldingi 10px 24px -> 8px 20px */
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem; /* oldingi 1rem -> 0.95rem */
+  cursor: pointer;
+  text-align: center;
+  transition: 0.3s;
+  display: inline-block;
+}
+
+.edit-btn {
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+}
+
+.edit-btn:hover {
+  background: #5f6fff;
+}
+
+.delete-btn {
+  background: #ff4d4d;
+  color: #fff;
+  border: none;
+}
+
+.delete-btn:hover {
+  background: #ff1a1a;
+}
+
+.delete-form {
+  display: inline-block;
+}
+
+/* ==========================
+   REFLECTIONS
+========================== */
+.user-reflections {
+  margin-top: 16px; /* oldingi 24px -> 16px */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;        /* oldingi 16px -> 12px */
+}
+
+.reflection-card {
+  background: #23263f;
+  padding: 14px 12px;  /* oldingi 18px 16px -> 14px 12px */
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.reflection-card:hover {
+  transform: translateY(-2px); /* oldingi -3px -> -2px */
+}
+
+.reflection-card h4 {
+  margin-bottom: 4px;  /* oldingi 6px -> 4px */
+  color: var(--accent);
+  font-size: 1rem;     /* oldingi 1.05rem -> 1rem */
+}
+
+.reflection-card p {
+  color: var(--text);
+  font-size: 0.9rem;   /* oldingi 0.95rem -> 0.9rem */
+  margin-bottom: 6px;  /* oldingi 8px -> 6px */
+  word-break: break-word;
+}
+
+.reflection-card .reflection-date {
+  color: var(--muted);
+  font-size: 0.8rem;    /* oldingi 0.85rem -> 0.8rem */
+  margin-bottom: 6px;
+}
+
+.reflection-actions {
+  display: flex;
+  gap: 8px;             /* oldingi 10px -> 8px */
+  flex-wrap: wrap;
+}
+
+.reflection-actions a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 5px 12px;    /* oldingi 6px 14px -> 5px 12px */
+  border-radius: 999px;
+  background: #3b3f5c;
+  transition: 0.3s;
+}
+
+.reflection-actions a:hover {
+  background: #5f6fff;
+  color: #fff;
+}
+
+/* ==========================
+   LOGOUT BUTTON
+========================== */
+.logout-btn {
+  margin-top: 20px;     /* oldingi 30px -> 20px */
+  text-align: center;
+}
+
+.logout-btn button {
+  padding: 10px 24px;   /* oldingi 12px 28px -> 10px 24px */
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn button:hover {
+  background: #5f6fff;
+}
+
+/* ==========================
+   ANIMATION
+========================== */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(12px);} /* oldingi 20px -> 12px */
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .profile-card { padding: 20px; }
+  .profile-card h2 { font-size: 1rem; }
+  .account-actions { flex-direction: row; gap: 8px; }
+  .user-reflections { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .profile-card { padding: 16px; }
+  .profile-card h2 { font-size: 1rem; }
+  .account-actions { flex-direction: column; gap: 8px; }
+  .edit-btn, .delete-btn, .logout-btn button { width: 100%; font-size: 0.9rem; padding: 8px; }
+  .user-reflections { grid-template-columns: 1fr; gap: 10px; }
+  .reflection-card { padding: 12px; }
+  .reflection-card h4 { font-size: 0.95rem; }
+  .reflection-card p { font-size: 0.85rem; }
+  .reflection-card .reflection-date { font-size: 0.75rem; }
+}
+
+/* Extra small mobile */
+@media (max-width: 480px) {
+  .profile-card { padding: 12px; }
+  .profile-card h2 { font-size: 1rem; }
+  .edit-btn, .delete-btn, .logout-btn button { font-size: 0.85rem; padding: 6px; }
+  .user-reflections { gap: 8px; }
+  .reflection-card { padding: 10px; }
+  .reflection-card h4 { font-size: 0.9rem; }
+  .reflection-card p { font-size: 0.8rem; }
+  .reflection-card .reflection-date { font-size: 0.7rem; }
+}
+
+</style>

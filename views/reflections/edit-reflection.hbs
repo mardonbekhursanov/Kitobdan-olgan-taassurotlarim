@@ -1,0 +1,215 @@
+<div class="edit-reflection-container">
+  <h2>Edit Reflection</h2>
+
+  {{#if error}}
+    <p class="error">{{error}}</p>
+  {{/if}}
+
+  <form action="/reflection/edit/{{reflection.id}}" method="POST">
+    <div class="form-control">
+      <label for="title">Title</label>
+      <input 
+        type="text" 
+        id="title" 
+        name="title" 
+        value="{{reflection.book_title}}" 
+        required
+      >
+    </div>
+
+    <div class="form-control">
+      <label for="author">Author</label>
+      <input 
+        type="text" 
+        id="author" 
+        name="author" 
+        value="{{reflection.book_author}}" 
+        required
+      >
+    </div>
+
+    <div class="form-control">
+      <label for="content">Reflection</label>
+      <textarea 
+        id="content" 
+        name="content" 
+        rows="6" 
+        required
+      >{{reflection.reflect}}</textarea>
+    </div>
+
+    <button type="submit">Save Changes</button>
+  </form>
+
+  <div class="back-link">
+    <a href="/reflection/my">← Back to My Reflections</a>
+  </div>
+</div>
+
+<style>
+    /* ==========================
+   EDIT REFLECTION PAGE
+========================== */
+.edit-reflection-container {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 40px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+
+  /* FADE IN animation */
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.edit-reflection-container h2 {
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 2rem;
+}
+
+.edit-reflection-container .error {
+  color: red;
+  text-align: center;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.edit-reflection-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.edit-reflection-container .form-control {
+  display: flex;
+  flex-direction: column;
+}
+
+.edit-reflection-container label {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.edit-reflection-container input,
+.edit-reflection-container textarea,
+.edit-reflection-container select {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #23263f;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.edit-reflection-container textarea {
+  resize: vertical;
+}
+
+.edit-reflection-container select {
+  appearance: none; /* select arrow styling */
+  cursor: pointer;
+}
+
+.edit-reflection-container button {
+  padding: 14px;
+  margin-top: 12px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.edit-reflection-container button:hover {
+  background: #5f6fff;
+}
+
+.edit-reflection-container .back-link {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.edit-reflection-container .back-link a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.edit-reflection-container .back-link a:hover {
+  text-decoration: underline;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .edit-reflection-container {
+    padding: 24px;
+    margin: 20px 12px;
+  }
+
+  .edit-reflection-container h2 {
+    font-size: 1.6rem;
+  }
+
+  .edit-reflection-container input,
+  .edit-reflection-container textarea,
+  .edit-reflection-container select,
+  .edit-reflection-container button {
+    font-size: 0.95rem;
+  }
+
+  .edit-reflection-container button {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .edit-reflection-container {
+    padding: 20px;
+    margin: 16px 10px;
+  }
+
+  .edit-reflection-container h2 {
+    font-size: 1.4rem;
+  }
+
+  .edit-reflection-container input,
+  .edit-reflection-container textarea,
+  .edit-reflection-container select,
+  .edit-reflection-container button {
+    font-size: 0.9rem;
+  }
+  /* add-reflection-container ichidagi input/textarea */
+.add-reflection-container input,
+.add-reflection-container textarea,
+.add-reflection-container select {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #23263f;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+}
+
+</style>

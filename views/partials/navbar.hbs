@@ -1,0 +1,83 @@
+<header class="navbar">
+  <div class="nav-left">
+    <a href="/" class="logo">
+      <img src="/img/kitoblogo.png" class="logo__image">
+      Taassurotlarim
+    </a>
+
+    {{#if isAuth}}
+      <a href="/reflection">Boshqalarniki</a>
+      <a href="/reflection/add">Taassurot qo'shish</a>
+      <a href="/reflection/my">Mening taassurotlarim</a>
+    {{/if}}
+  </div>
+
+  <nav id="nav-links">
+    {{#if isAuth}}
+      <a href="/">Home</a>
+      <a href="/profile/my" class="profile-avatar">{{user.name.[0]}}</a>
+      <a href="/auth/logout">Logout</a>
+    {{else}}
+      <a href="/auth/login" class="btn">Login</a>
+      <a href="/auth/register" class="btn">Register</a>
+    {{/if}}
+  </nav>
+  <a href="/" class="mobile-logo">
+      <img src="/img/kitoblogo.png" class="logo__image">
+      Taassurotlarim
+    </a>
+</header>
+<style>
+  /* ==========================
+   MOBILE LOGO
+========================== */
+.mobile-logo {
+  display: none;
+  align-items: center;
+  gap: 8px;          /* Logo va matn orasidagi bo‘shliq */
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 16px;
+}
+
+.mobile-logo img {
+  width: 40px;        /* Logo rasmi o‘lchami */
+  height: auto;
+}
+
+/* Hover effekti */
+.mobile-logo:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+  transition: 0.2s ease;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .mobile-logo {
+    display: flex;
+    font-size: 1rem;
+    padding: 6px 12px;
+    gap: 6px;
+  }
+
+  .mobile-logo img {
+    width: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mobile-logo {
+    font-size: 0.95rem;
+    padding: 4px 10px;
+    gap: 4px;
+  }
+
+  .mobile-logo img {
+    width: 32px;
+  }
+}
+
+</style>

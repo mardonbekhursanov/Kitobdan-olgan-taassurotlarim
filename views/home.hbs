@@ -1,0 +1,77 @@
+
+<section class="hero">
+  <h1>
+    O‘qilgan kitoblar <span>taassurotlari</span><br>
+    va shaxsiy fikrlar
+  </h1>
+  <p>
+    Bu platformada kitobxonlar o‘qigan kitoblaridan
+    olgan saboqlar, hayotga ta’sir qilgan g‘oyalar
+    va shaxsiy xulosalarini bo‘lishadilar.
+  </p>
+  <a href="/auth/register">Boshlash</a>
+</section>
+
+
+<section class="about" id="about">
+  <h2>
+    <img src="/img/information.png" class="icon__image" alt="">
+    Men haqimda
+  </h2>
+
+  <p>
+    Salom, men Mardonbek. Kitob o‘qish men uchun shunchaki odat emas — bu
+    o‘zimni tushunish, fikrlashni chuqurlashtirish va hayotni anglash vositasi.
+  </p>
+
+  <p>
+    Ushbu sayt orqali kitobxonlar o‘qigan kitoblaridan olgan
+  taassurotlarini yozib boradilar. Har bir yozuv —
+  kitobdan keyingi shaxsiy fikrlar va real hayotga tatbiqdir.
+  </p>
+
+  <p>
+  Maqsadim — kitobxonlar o‘rtasida fikr almashish,
+  yangi kitoblarni kashf qilish va o‘z taassurotlarini
+  erkin ifodalash imkonini berishdir.
+</p>
+
+
+  <div class="author">— Mardonbek</div>
+</section>
+
+
+
+<section class="section" id="books">
+  <h2>
+    <img src="/img/book.png" class="icon__image">
+    Oxirgi qo‘shilgan kitoblar
+  </h2>
+
+  <div class="books">
+    {{#if reflactions}}
+        {{#each reflactions}}
+            <div class="book">
+                <h3>{{book_title}}</h3>
+                <p>{{reflect}}</p>
+            </div>
+        {{/each}}
+        {{else}}
+            <div class="book">
+                <h3>Atomic Habits</h3>
+                <p>Kichik odatlar orqali katta o‘zgarishlar qilish haqidagi kitobxonlar fikrlari.</p>
+            </div>
+
+            <div class="book">
+                <h3>Deep Work</h3>
+                <p>Diqqatni jamlash va chuqur ishlash haqida yozilgan taassurotlar.</p>
+            </div>
+
+            <div class="book">
+                <h3>Man’s Search for Meaning</h3>
+                <p>Hayot mazmuni va inson ruhiyati haqidagi chuqur fikrlar.</p>
+            </div>
+        </div>
+    {{/if}}
+  <a href="/reflection" class="more-btn">More</a>
+</section>

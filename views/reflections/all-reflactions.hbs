@@ -1,0 +1,78 @@
+<section class="section reflections-section">
+  <h2>Hammasi reflections</h2>
+
+  <div class="reflections-list">
+    {{#each reflactions}}
+      <div class="reflection-card">
+        <h3>{{this.book_title}}</h3>
+        <p><strong>Tur:</strong> {{this.book_type}}</p>
+        <p class="reflection-content">{{this.reflect}}</p>
+        <div class="reflection-author">
+          Qo‘shgan: {{this.user.name}} {{this.user.lastname}}
+        </div>
+        <div class="view-link">
+          <a href="/reflection/{{this.id}}">🛈 Batafsil</a>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+</section>
+
+<style>
+.reflections-section {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.reflections-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.reflection-card {
+  background: var(--card);
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  animation: fadeIn 0.8s ease;
+}
+
+.reflection-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+
+.reflection-card p {
+  color: var(--text);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.reflection-author {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.view-link {
+  margin-top: 12px;
+}
+
+.view-link a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.view-link a:hover {
+  text-decoration: underline;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>

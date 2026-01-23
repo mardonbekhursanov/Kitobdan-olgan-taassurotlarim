@@ -1,0 +1,183 @@
+<section class="section reflection-section">
+  <div class="reflection-card">
+    <h2>{{reflection.book_title}}</h2>
+    <p><strong>Tur:</strong> {{reflection.book_type}}</p>
+    
+    <p class="reflection-content">
+      {{reflection.reflect}}
+    </p>
+
+    <div class="reflection-author">
+      Qo‘shgan: {{reflection.user.name}} {{reflection.user.lastname}}
+    </div>
+  </div>
+
+  <div class="back-link">
+    <a href="/reflection/my">⬅ Orqaga</a>
+  </div>
+
+  <div class="comments-section">
+    <h3>Kommentariylar</h3>
+    
+    <!-- Mavjud commentlar -->
+    {{#each comments}}
+      <div class="comment-card">
+        <p>{{this.content}}</p>
+        <div class="comment-author">— {{this.user.name}} {{this.user.lastname}}</div>
+      </div>
+    {{else}}
+      <p class="no-comments">Hozircha commentlar mavjud emas.</p>
+    {{/each}}
+
+    <!-- Comment yozish formasi -->
+    <div class="add-comment">
+      <form action="/reflection/{{reflection.id}}/comment" method="POST">
+        <textarea name="comment" placeholder="Fikringizni yozing..." required></textarea>
+        <button type="submit">Comment qo‘shish</button>
+      </form>
+    </div>
+  </div>
+
+</section>
+
+<style>
+.reflection-section {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.reflection-card {
+  background: var(--card);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  animation: fadeIn 1s ease;
+}
+
+.reflection-card h2 {
+  font-size: 2rem;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+
+.reflection-card p {
+  color: var(--text);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.stars span {
+  font-size: 1.2rem;
+  margin-right: 2px;
+  color: #ffd700;
+}
+
+.likes {
+  margin-top: 16px;
+}
+
+.like-btn {
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.like-btn:hover {
+  background: #5f6fff;
+}
+
+.reflection-author {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.back-link {
+  margin-top: 24px;
+  text-align: left;
+}
+
+.back-link a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.back-link a:hover {
+  text-decoration: underline;
+}
+/* ===== Comments ===== */
+.comments-section {
+  margin-top: 40px;
+}
+
+.comments-section h3 {
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.comment-card {
+  background: #23263f;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.comment-card p {
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.comment-author {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.no-comments {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.add-comment form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.add-comment textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #1b1e33;
+  color: var(--text);
+  resize: vertical;
+  min-height: 80px;
+}
+
+.add-comment button {
+  align-self: flex-start;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.add-comment button:hover {
+  background: #5f6fff;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>

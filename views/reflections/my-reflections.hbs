@@ -1,0 +1,30 @@
+<section class="section" id="my-reflections">
+  <h2>
+    <img src="/img/book.png" class="icon__image">
+    Mening qo‘shgan taassurotlarim
+  </h2>
+
+  {{#if reflections.length}}
+    <div class="books">
+      {{#each reflections}}
+        <div class="book-wrapper">
+          <a href="/reflection/{{this.id}}" class="book">
+            <h3>{{this.book_title}}</h3>
+            <p><strong>Tur:</strong> {{this.book_type}}</p>
+            <p>{{this.reflect}}</p>
+          </a>
+          <div class="book-actions">
+            <a href="/reflection/edit/{{this.id}}" class="edit-btn">Edit</a>
+            <form action="/reflection/delete/{{this.id}}" method="POST" onsubmit="return confirm('Haqiqatan ham o‘chirmoqchimisiz?');">
+              <button type="submit" class="delete-btn">Delete</button>
+            </form>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+  {{else}}
+    <p>Siz hali hech qanday reflection qo‘shmagansiz.</p>
+  {{/if}}
+
+  <a href="/reflection/add" class="more-btn">Qo'shish</a>
+</section>

@@ -1,0 +1,50 @@
+<div class="register-container add-reflection-container">
+  <h2>Yangi kitob taassuroti qo‘shish</h2>
+
+  {{#if error}}
+    <p class="error">{{error}}</p>
+  {{/if}}
+
+  <form action="/reflection/add" method="POST">
+    
+    <div class="form-control">
+      <label for="title">Kitob nomi</label>
+      <input type="text" id="title" name="title" placeholder="Kitob nomi" required>
+    </div>
+
+    <div class="form-control">
+      <label for="title">Yozuvchisi</label>
+      <input type="text" id="author" name="author" placeholder="Kitob yozuvchisi" required>
+    </div>
+
+    <div class="form-control">
+      <label for="type">Kitob turi</label>
+      <select id="type" name="type" required>
+        <option value="">Tanlang</option>
+        <option value="badiiy">Badiiy</option>
+        <option value="she'riy">She'riy</option>
+        <option value="diniy">Diniy</option>
+        <option value="boshqa">Boshqa</option>
+      </select>
+    </div>
+
+    <div class="form-control">
+      <label for="reflection">Taassurotlaringiz</label>
+      <textarea id="reflection" name="reflection" rows="5" placeholder="Kitob haqida o‘z fikringizni yozing..." required></textarea>
+    </div>
+
+    <div class="form-control">
+      <label for="rating">Yulduzchalar (1-5)</label>
+      <select id="rating" name="rating" required>
+        <option value="">Tanlang</option>
+        <option value="1">⭐</option>
+        <option value="2">⭐⭐</option>
+        <option value="3">⭐⭐⭐</option>
+        <option value="4">⭐⭐⭐⭐</option>
+        <option value="5">⭐⭐⭐⭐⭐</option>
+      </select>
+    </div>
+
+    <button type="submit">Qo‘shish</button>
+  </form>
+</div>

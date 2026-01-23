@@ -1,0 +1,504 @@
+/* ==========================
+   VARIABLES
+========================== */
+:root {
+  --bg: #0f1220;
+  --card: #171a2e;
+  --text: #eaeaf0;
+  --muted: #a1a4c2;
+  --accent: #7c8cff;
+}
+
+/* ==========================
+   GLOBAL RESET & BASE
+========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  text-decoration: none;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: radial-gradient(circle at top, #1a1f3c, var(--bg));
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.error {
+  color: red;
+  text-align: center;
+}
+
+/* ==========================
+   HEADER / NAVBAR
+========================== */
+header {
+  padding: 40px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+}
+
+.logo__image {
+  width: 50px;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-left a {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.nav-left a:hover {
+  color: var(--text);
+}
+
+#nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+nav a {
+  color: var(--muted);
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: var(--text);
+}
+
+.profile-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #5f6fff);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  transition: 0.3s;
+}
+
+.profile-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(124, 140, 255, 0.4);
+}
+
+/* ==========================
+   HERO SECTION
+========================== */
+.hero {
+  /* padding: 120px 80px 80px; */
+  max-width: 1100px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.hero p {
+  max-width: 600px;
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+.hero a {
+  padding: 12px 32px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.hero a:hover {
+  background: #5f6fff;
+}
+
+/* ==========================
+   ABOUT / SECTION
+========================== */
+.about, .section {
+  padding: 80px;
+}
+
+.about h2, .section h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: var(--accent);
+}
+
+.about p {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+/* ==========================
+   BOOKS SECTION
+========================== */
+.books {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.book, .book-wrapper {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  transition: 0.3s;
+}
+
+.book:hover, .book-wrapper:hover {
+  transform: translateY(-4px);
+}
+
+.book h3 {
+  margin-bottom: 8px;
+  color: white;
+  font-size: 1.1rem;
+}
+
+.book p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Book Actions */
+.book-actions {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.book-actions .edit-btn,
+.book-actions .delete-btn {
+  padding: 8px 0;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.book-actions .edit-btn {
+  background: var(--accent);
+  color: #fff;
+}
+
+.book-actions .edit-btn:hover {
+  background: #5f6fff;
+}
+
+.book-actions .delete-btn {
+  background: #ff5c5c;
+  color: #fff;
+}
+
+.book-actions .delete-btn:hover {
+  background: #ff3b3b;
+}
+
+/* ==========================
+   MORE BUTTON
+========================== */
+.more-btn {
+  display: block;
+  width: 200px;
+  margin: 30px auto;
+  padding: 12px 32px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  font-weight: 600;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.more-btn:hover {
+  background: #5f6fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.more-btn:active {
+  transform: translateY(0);
+}
+
+/* ==========================
+   REGISTER / LOGIN FORM
+========================== */
+.register-container, .add-reflection-container {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 40px;
+  max-width: 500px;
+  width: 100%;
+  margin: 20px auto;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.register-container h2,
+.add-reflection-container h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  text-align: center;
+  color: var(--accent);
+}
+
+.register-container form, .add-reflection-container .form-control {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.register-container input,
+.add-reflection-container input,
+.add-reflection-container textarea,
+.add-reflection-container select,
+.register-container button,
+.add-reflection-container button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: #23263f;
+  color: var(--text);
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.register-container button,
+.add-reflection-container button {
+  border-radius: 999px;
+  background: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.register-container button:hover,
+.add-reflection-container button:hover {
+  background: #5f6fff;
+}
+
+.add-reflection-container textarea {
+  resize: vertical;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+footer {
+  padding: 40px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ==========================
+   ANIMATIONS
+========================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+/* ==========================
+   MOBILE BOTTOM NAV
+========================== */
+.mobile-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background: var(--card);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  transform: translateY(0);
+  transition: 0.3s;
+  z-index: 20;
+  display: none; /* Desktopda yashirin */
+}
+
+.mobile-bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.7rem;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.mobile-bottom-nav a img {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 2px;
+}
+
+.mobile-bottom-nav a span {
+  font-size: 0.8rem;
+}
+
+.mobile-bottom-nav a.active {
+  color: var(--accent);
+}
+
+.mobile-bottom-nav a.active img {
+  filter: brightness(1.2);
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+/* Tablet & small desktops */
+@media (max-width: 1024px) {
+  header, .hero, .about, .section {
+    padding: 40px 32px;
+  }
+
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .register-container, .add-reflection-container {
+    padding: 32px;
+    max-width: 450px;
+  }
+
+  .register-container h2, .add-reflection-container h2 {
+    font-size: 1.8rem;
+  }
+
+  .more-btn {
+    width: 180px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  header {
+    padding: 20px 24px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .nav-left { display: none; }
+  #nav-links { display: none; }
+
+  .profile-avatar { width: 36px; height: 36px; font-size: 0.9rem; }
+  .logo__image { width: 40px; }
+
+  .hero {
+    padding: 80px 20px 40px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .register-container, .add-reflection-container {
+    padding: 24px;
+    margin: 20px 12px;
+    width: calc(100% - 24px);
+  }
+
+  .register-container h2, .add-reflection-container h2 {
+    font-size: 1.6rem;
+  }
+
+  .more-btn {
+    width: 160px;
+    padding: 12px 28px;
+    font-size: 0.95rem;
+  }
+
+  .mobile-bottom-nav { display: flex; }
+}
+
+/* Extra small mobile */
+@media (max-width: 480px) {
+  header { padding: 16px; }
+  .profile-avatar { width: 32px; height: 32px; font-size: 0.85rem; }
+  .logo__image { width: 36px; }
+
+  .hero {
+    padding: 60px 16px 30px;
+  }
+
+  .hero h1 { font-size: 1.6rem; }
+  .hero p { font-size: 0.9rem; }
+
+  .register-container, .add-reflection-container {
+    padding: 20px;
+    margin: 12px auto;
+  }
+
+  .register-container h2, .add-reflection-container h2 {
+    font-size: 1.4rem;
+  }
+
+  .more-btn {
+    width: 140px;
+    padding: 10px 24px;
+    font-size: 0.9rem;
+  }
+
+  .mobile-bottom-nav {
+    height: 55px;
+  }
+
+  .mobile-bottom-nav a img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .mobile-bottom-nav a span {
+    font-size: 0.75rem;
+  }
+}

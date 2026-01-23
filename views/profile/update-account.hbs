@@ -1,0 +1,131 @@
+<section class="section update-account-section">
+  <div class="update-card">
+    <h2>Akauntni yangilash</h2>
+
+    {{#if error}}
+      <p class="error">{{error}}</p>
+    {{/if}}
+
+    <form action="/profile/edit" method="POST">
+      <div class="form-control">
+        <label for="name">Ism</label>
+        <input type="text" id="name" name="name" value="{{user.name}}" required>
+      </div>
+
+      <div class="form-control">
+        <label for="lastname">Familiya</label>
+        <input type="text" id="lastname" name="lastname" value="{{user.lastname}}" required>
+      </div>
+
+      <div class="form-control">
+        <label for="phone">Telefon raqam</label>
+        <input type="text" id="phone" name="phone" value="{{user.phone}}" required>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="save-btn">Saqlash</button>
+        <a href="/profile/my" class="cancel-btn">Bekor qilish</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+.update-account-section {
+  max-width: 500px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.update-card {
+  background: var(--card);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  animation: fadeIn 1s ease;
+}
+
+.update-card h2 {
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.form-control {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.form-control label {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.form-control input {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #23263f;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.form-control input:focus {
+  outline: 2px solid var(--accent);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.save-btn,
+.cancel-btn {
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-align: center;
+  transition: 0.3s;
+  display: inline-block;
+}
+
+.save-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.save-btn:hover {
+  background: #5f6fff;
+}
+
+.cancel-btn {
+  background: #3b3f5c;
+  color: #fff;
+  text-decoration: none;
+}
+
+.cancel-btn:hover {
+  background: #5f6fff;
+  color: #fff;
+}
+
+.error {
+  color: #ff4d4d;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>

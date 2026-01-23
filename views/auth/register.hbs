@@ -1,0 +1,30 @@
+<body>
+  <div class="register-container">
+    <h2>Ro‘yxatdan o‘tish</h2>
+    {{#if error}}
+        <p class="error">{{error}}</p>
+    {{/if}}
+    <form action="/auth/register" method="POST">
+      <div class="form-control">
+        <label for="phone">Telefon raqam</label>
+        <input type="text" id="phone" name="phone" placeholder="+998901234567" required>
+      </div>
+      <div class="form-control">
+        <label for="name">Ism</label>
+        <input type="text" id="name" name="name" placeholder="Ismingiz" required>
+      </div>
+      <div class="form-control">
+        <label for="lastname">Familiya</label>
+        <input type="text" id="lastname" name="lastname" placeholder="Familiyangiz" required>
+      </div>
+      <div class="form-control">
+        <label for="password">Parol</label>
+        <input type="password" id="password" name="password" placeholder="********" required>
+      </div>
+      <button type="submit">Ro‘yxatdan o‘tish</button>
+    </form>
+
+    <div class="login-link">
+      Siz allaqachon ro‘yxatdan o‘tganmisiz? <a href="/auth/login">Kirish</a>
+    </div>
+  </div>
