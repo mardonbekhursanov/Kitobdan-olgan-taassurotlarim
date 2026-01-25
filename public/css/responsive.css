@@ -199,7 +199,7 @@ nav a:hover {
    MORE BUTTON
 ========================== */
 .more-btn {
-  display: block;
+  display: flex;
   width: 200px;
   margin: 30px auto;
   padding: 14px 36px;
@@ -210,6 +210,8 @@ nav a:hover {
   text-decoration: none;
   text-align: center;
   transition: 0.3s;
+  justify-content: center;
+  align-items: center;
 }
 
 .more-btn:hover {
